@@ -3,9 +3,10 @@ import {songSlides} from './core.js';
 import {normalizeAppearance} from './appearance.js';
 import {PERSONAL_KEYS,validEntry,cleanDrafts,emptyDrafts} from './personal-library.js';
 import {SERVICE_KEY,emptyServiceList,normalizeServiceList} from './service-list.js';
+import {SERVICE_LIBRARY_KEY} from './service-ui.js';
 
 export const MAX_DATA_BACKUP_BYTES=15000000;
-export const APP_DATA_KEYS={songs:'ap-songs-v1',settings:'ap-settings-v1',...PERSONAL_KEYS,serviceList:SERVICE_KEY};
+export const APP_DATA_KEYS={songs:'ap-songs-v1',settings:'ap-settings-v1',...PERSONAL_KEYS,serviceList:SERVICE_KEY,serviceLibrary:SERVICE_LIBRARY_KEY};
 const fail=()=>{throw new Error('La copia de Icthus no es válida o supera los límites de almacenamiento.');};
 const object=value=>value&&typeof value==='object'&&!Array.isArray(value);
 const serialized=value=>JSON.stringify(value);
@@ -36,13 +37,15 @@ export function parseDataBackup(value){
     if(draft.order!==undefined&&serialized(drafts.songs[key].order)!==serialized(draft.order))fail();
   }
   const service=Object.prototype.hasOwnProperty.call(data,'serviceList')?{serviceList:normalizeServiceList(data.serviceList)}:{};
-  const result={schema:'icthus-backup-v1',appVersion:'0.7.0',createdAt:value.createdAt,data:{songs,settings,history,favorites,drafts,...service}};
+  let serviceLibrary={};
+  if(Object.prototype.hasOwnProperty.call(data,'serviceLibrary')){const library=data.serviceLibrary;if(!object(library)||library.schema!=='icthus-service-library-v1'||!Array.isArray(library.items)||library.items.length>50)fail();const ids=new Set();serviceLibrary={serviceLibrary:{schema:'icthus-service-library-v1',items:library.items.map(entry=>{if(!object(entry)||typeof entry.id!=='string'||!/^[A-Za-z0-9_-]{1,100}$/.test(entry.id)||ids.has(entry.id)||typeof entry.title!=='string'||!entry.title.trim()||entry.title.length>160||!Number.isFinite(entry.updatedAt))fail();ids.add(entry.id);return {id:entry.id,title:entry.title,plan:normalizeServiceList(entry.plan),updatedAt:entry.updatedAt};}),updatedAt:Number.isFinite(library.updatedAt)?library.updatedAt:Date.now()}};}
+  const result={schema:'icthus-backup-v1',appVersion:'0.8.0',createdAt:value.createdAt,data:{songs,settings,history,favorites,drafts,...service,...serviceLibrary}};
   for(const [key,item] of Object.entries(result.data))if(serialized(item).length>(key==='songs'?3000000:1200000))fail();
   return result;
 }
 
-export function createDataBackup({songs=[],settings={},history=[],favorites=[],drafts=emptyDrafts(),serviceList=emptyServiceList()}={}){
-  return parseDataBackup({schema:'icthus-backup-v1',appVersion:'0.7.0',createdAt:new Date().toISOString(),data:{songs,settings,history,favorites,drafts,serviceList}});
+export function createDataBackup({songs=[],settings={},history=[],favorites=[],drafts=emptyDrafts(),serviceList=emptyServiceList(),serviceLibrary={schema:'icthus-service-library-v1',items:[],updatedAt:Date.now()}}={}){
+  return parseDataBackup({schema:'icthus-backup-v1',appVersion:'0.7.0',createdAt:new Date().toISOString(),data:{songs,settings,history,favorites,drafts,serviceList,serviceLibrary}});
 }
 
 export function restoreDataBackup(storage,value){
