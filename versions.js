@@ -34,6 +34,7 @@ function snapshotChapters(book,id){
     }
     if(number!==chapters.length+1)throw new Error('La numeración de los capítulos no es consecutiva.');
     const verses=[];
+    let expectedVerse=1;
     for(const item of chapter.items){
       if(!item||typeof item.type!=='string')throw new Error('Hay bloques de texto con un formato no válido.');
       if(item.type!=='verse'){
@@ -41,13 +42,20 @@ function snapshotChapters(book,id){
         continue;
       }
       const numbers=item.verse_numbers;
-      if(!Array.isArray(numbers)||numbers.length!==1||!Number.isInteger(numbers[0])||numbers[0]<1||numbers[0]>200)throw new Error('El archivo contiene versículos combinados o numeración no válida; necesita una conversión revisada.');
+      if(!Array.isArray(numbers)||!numbers.length||numbers.some((n,i)=>!Number.isInteger(n)||n<1||n>200||(i>0&&n!==numbers[i-1]+1)))throw new Error('El archivo contiene versículos con numeración no válida.');
       if(!Array.isArray(item.lines)||!item.lines.length||item.lines.some(line=>typeof line!=='string')||!item.lines.some(line=>line.trim()))throw new Error('Hay versículos vacíos o con un formato no válido. El archivo requiere revisión.');
-      const number=numbers[0],text=item.lines.join('\n');
-      // Un mismo versículo puede continuar después de un subtítulo o una pausa poética.
-      if(number===verses.length)verses[number-1]+='\n'+text;
-      else if(number===verses.length+1)verses.push(text);
-      else throw new Error('La numeración de los versículos no es consecutiva. No se renumerará el texto.');
+      const number=numbers[0],endVerse=numbers[numbers.length-1],text=item.lines.join('\\n');
+      // El origen puede repetir un mismo rango en varios bloques; se concatenan sin duplicar referencias.
+      if(numbers.length>1&&number===expectedVerse){
+        verses.push({text,endVerse});expectedVerse=endVerse+1;
+      }else if(endVerse===expectedVerse-1&&number<expectedVerse){
+        const previous=verses[verses.length-1];
+        if(!previous)throw new Error('La numeración de los versículos no es consecutiva. No se renumerará el texto.');
+        if(typeof previous==='string')verses[verses.length-1]+='\\n'+text;
+        else previous.text+='\\n'+text;
+      }else if(number===expectedVerse&&numbers.length===1){
+        verses.push(text);expectedVerse++;
+      }else throw new Error('La numeración de los versículos no es consecutiva. No se renumerará el texto.');
     }
     chapters.push(verses);sourceItems.set(number,signature);
   }
@@ -88,9 +96,15 @@ export function importBibleData(input,targetId){
   for(const [id,chapters] of Object.entries(books)){
     if(!Array.isArray(chapters)||chapters.length!==CHAPTER_COUNTS[id])throw new Error(`El libro ${id} debe contener ${CHAPTER_COUNTS[id]} capítulos.`);
     for(const chapter of chapters){
-      if(!Array.isArray(chapter)||chapter.length<1||chapter.length>200)throw new Error('Cada capítulo debe contener entre 1 y 200 versículos.');
-      if(chapter.some(text=>typeof text!=='string'||!text.trim()||text.length>10000))throw new Error('Hay versículos vacíos o con un formato no válido. El archivo requiere revisión.');
-      verseCount+=chapter.length;
+      if(!Array.isArray(chapter)||chapter.length<1||chapter.length>200)throw new Error('Cada capítulo debe contener entre 1 y 200 bloques de versículos.');
+      let expected=1;
+      for(const entry of chapter){
+        const grouped=entry&&typeof entry==='object'&&!Array.isArray(entry);
+        const text=grouped?entry.text:entry;
+        const endVerse=grouped?entry.endVerse:expected;
+        if(typeof text!=='string'||!text.trim()||text.length>10000||!Number.isInteger(endVerse)||endVerse<expected||endVerse>200)throw new Error('Hay versículos vacíos, agrupaciones o numeración no válida. El archivo requiere revisión.');
+        verseCount+=endVerse-expected+1;expected=endVerse+1;
+      }
     }
   }
   if(verseCount<30000||verseCount>40000)throw new Error('La cantidad de versículos no corresponde a una Biblia completa. Revisa el archivo.');
