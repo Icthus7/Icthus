@@ -37,21 +37,32 @@ export function parseReference(query) {
   if(!book) return null;
   return {book,chapter:Number(match[2]),first:match[3]?Number(match[3]):null,last:match[4]?Number(match[4]):null};
 }
+function verseEntry(entry,verse) {
+  return typeof entry==='string'?{text:entry,verse,endVerse:verse}:{text:entry.text,verse,endVerse:entry.endVerse};
+}
+function chapterVerseCount(chapter) {
+  const last=chapter[chapter.length-1];
+  return typeof last==='string'?chapter.length:last.endVerse;
+}
 export function resolveReference(reference,bible) {
   const chapters=bible.books[reference.book.id];
   const chapter=chapters?.[reference.chapter-1];
   if(!chapters) throw new Error(`${reference.book.name} no está cargado en esta versión.`);
   if(!chapter) throw new Error(`${reference.book.name} tiene ${chapters.length} capítulos. Revisa la referencia.`);
-  const {first,last}=reference;
-  if(first!==null && (first<1||first>chapter.length||last!==null&&(last<first||last>chapter.length))) {
-    throw new Error(`Este capítulo tiene ${chapter.length} versículos. Revisa el número o el rango.`);
+  const count=chapterVerseCount(chapter),{first,last}=reference;
+  if(first!==null && (first<1||first>count||last!==null&&(last<first||last>count))) {
+    throw new Error(`Este capítulo tiene ${count} versículos. Revisa el número o el rango.`);
   }
-  return chapter.map((text,index)=>({book:reference.book.id,chapter:reference.chapter,verse:index+1,text,reference:`${reference.book.name} ${reference.chapter}:${index+1}`}));
+  return chapter.map((entry,index)=>verseEntry(entry,index+1)).filter(item=>first===null||item.endVerse>=first&&item.verse<=(last??first)).map(item=>({
+    book:reference.book.id,chapter:reference.chapter,verse:item.verse,endVerse:item.endVerse,text:item.text,
+    reference:`${reference.book.name} ${reference.chapter}:${item.verse}${item.endVerse>item.verse?`-${item.endVerse}`:''}`
+  }));
 }
 export function buildSearchIndex(bible) {
   const rows=[];
-  for(const book of BOOKS) (bible.books[book.id]??[]).forEach((chapter,ci)=>chapter.forEach((text,vi)=>{
-    rows.push({book:book.id,chapter:ci+1,verse:vi+1,text,normalized:normalize(text),reference:`${book.name} ${ci+1}:${vi+1}`});
+  for(const book of BOOKS) (bible.books[book.id]??[]).forEach((chapter,ci)=>chapter.forEach((entry,vi)=>{
+    const item=verseEntry(entry,vi+1);
+    rows.push({book:book.id,chapter:ci+1,verse:item.verse,endVerse:item.endVerse,text:item.text,normalized:normalize(item.text),reference:`${book.name} ${ci+1}:${item.verse}${item.endVerse>item.verse?`-${item.endVerse}`:''}`});
   }));
   return rows;
 }
