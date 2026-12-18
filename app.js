@@ -554,7 +554,7 @@ $('exportAppData').addEventListener('click',()=>{
   $('appBackupError').textContent='';$('appBackupStatus').textContent='';
   try{
     saveTextDraft();saveSongDraft();if(textDraftDirty||songDraftDirty)throw new Error('No se pudo guardar el borrador actual. Revisa el aviso antes de descargar la copia.');
-    const backup=createDataBackup({songs:state.songs,settings:{...normalizeAppearance(state),versionId:state.versionId},history:state.history,favorites:state.favorites,drafts:state.drafts,serviceList:serviceUI.getPlan()});
+    const backup=createDataBackup({songs:state.songs,settings:{...normalizeAppearance(state),versionId:state.versionId},history:state.history,favorites:state.favorites,drafts:state.drafts,serviceList:serviceUI.getPlan(),serviceLibrary:serviceUI.getLibrary()});
     const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
     const link=document.createElement('a');link.href=url;link.download=`icthus-mis-datos-${new Date().toISOString().slice(0,10)}.json`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     $('appBackupStatus').textContent='Copia preparada para descargar. Consérvala para restaurarla en el nuevo enlace.';
