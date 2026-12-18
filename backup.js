@@ -40,7 +40,7 @@ export function parseDataBackup(value){
   let serviceLibrary={};
   if(Object.prototype.hasOwnProperty.call(data,'serviceLibrary')){const library=data.serviceLibrary;if(!object(library)||library.schema!=='icthus-service-library-v1'||!Array.isArray(library.items)||library.items.length>50)fail();const ids=new Set();serviceLibrary={serviceLibrary:{schema:'icthus-service-library-v1',items:library.items.map(entry=>{if(!object(entry)||typeof entry.id!=='string'||!/^[A-Za-z0-9_-]{1,100}$/.test(entry.id)||ids.has(entry.id)||typeof entry.title!=='string'||!entry.title.trim()||entry.title.length>160||!Number.isFinite(entry.updatedAt))fail();ids.add(entry.id);return {id:entry.id,title:entry.title,plan:normalizeServiceList(entry.plan),updatedAt:entry.updatedAt};}),updatedAt:Number.isFinite(library.updatedAt)?library.updatedAt:Date.now()}};}
   const result={schema:'icthus-backup-v1',appVersion:'0.8.0',createdAt:value.createdAt,data:{songs,settings,history,favorites,drafts,...service,...serviceLibrary}};
-  for(const [key,item] of Object.entries(result.data))if(serialized(item).length>(key==='songs'?3000000:1200000))fail();
+  for(const [key,item] of Object.entries(result.data))if(serialized(item).length>(key==='songs'?3000000:key==='serviceLibrary'?12000000:1200000))fail();
   return result;
 }
 
