@@ -38,3 +38,6 @@
 @media(min-width:481px) and (max-width:740px){.add-to-service span{display:inline}}
 
 @media(max-width:480px){.preview-toolbar{flex-wrap:wrap;gap:10px}.preview-toolbar .preview-actions{margin-left:auto}}
+
+/* Biblioteca de cultos guardados */
+.service-library{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:13px;margin:0 0 20px}.service-library-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.service-library-heading>div{display:grid;gap:5px;min-width:0}.service-library-heading strong{font-size:.9375rem;font-weight:600}.service-library-heading .eyebrow{font-size:.67rem}.service-library .field-label{margin-bottom:7px}.service-library-actions,.service-library-save{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.service-library-actions .button,.service-library-save .button{font-size:.8rem}.service-library-save input{flex:1;min-width:130px}.service-library-note{font-size:.75rem;line-height:1.6;color:var(--muted);margin:10px 0 0}@media(max-width:740px){.service-library{padding:11px}.service-library-actions{gap:6px}.service-library-actions .button{flex:1}.service-library-save{align-items:stretch}}
