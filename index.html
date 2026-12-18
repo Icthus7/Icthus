@@ -14,7 +14,7 @@
 </head>
 <body>
   <header class="app-header">
-    <a class="brand icthus-brand" href="./" aria-label="Icthus, inicio"><span class="brand-mark"><svg><use href="./icons.svg#fish"/></svg></span><span><strong>Icthus</strong><small>PROYECCIÓN PARA TU IGLESIA</small></span><span class="version-tag">v0.7</span></a>
+    <a class="brand icthus-brand" href="./" aria-label="Icthus, inicio"><span class="brand-mark"><svg><use href="./icons.svg#fish"/></svg></span><span><strong>Icthus</strong><small>PROYECCIÓN PARA TU IGLESIA</small></span><span class="version-tag">v0.8</span></a>
     <div class="header-actions"><span class="output-status" id="outputStatus"><i></i>Salida cerrada</span><button class="button secondary color-mode-toggle" id="colorModeToggle" type="button" aria-label="Activar modo claro" title="Activar modo claro"><svg aria-hidden="true"><use href="./icons.svg#sun"/></svg><span>Modo claro</span></button><button class="button primary" id="openOutput"><svg><use href="./icons.svg#monitor"/></svg>Abrir proyección</button></div>
   </header>
   <p id="colorModeStatus" class="visually-hidden" role="status" aria-live="polite"></p>
@@ -78,7 +78,8 @@
       </section>
       <section id="servicePanel" class="content-panel" hidden>
         <div class="panel-heading"><div><span class="eyebrow">ORDEN DE LA REUNIÓN</span><h1>Lista del culto</h1></div><svg class="heading-icon"><use href="./icons.svg#list"/></svg></div>
-        <label class="field-label" for="serviceName">Nombre de la lista</label><input id="serviceName" class="text-input" maxlength="160" placeholder="Mi culto" value="Mi culto">
+        <label class="field-label" for="serviceName">Nombre de la lista actual</label><input id="serviceName" class="text-input" maxlength="160" placeholder="Mi culto" value="Mi culto">
+        <section class="service-library" aria-label="Biblioteca de cultos guardados"><div class="service-library-heading"><div><span class="eyebrow">TUS REUNIONES</span><strong>Biblioteca de cultos</strong></div><button class="button secondary small" id="serviceNew">Nuevo culto</button></div><label class="field-label" for="serviceSavedSelect">Cultos guardados</label><select class="text-input" id="serviceSavedSelect"><option value="">Aún no hay cultos guardados</option></select><div class="service-library-actions"><button class="button secondary small" id="serviceOpenSaved" disabled>Abrir</button><button class="button secondary small" id="serviceDuplicateSaved" disabled>Duplicar</button><button class="button secondary small" id="serviceDeleteSaved" disabled>Eliminar</button></div><div class="service-library-save"><input class="text-input" id="serviceSavedName" maxlength="160" placeholder="Nombre para guardar este culto" aria-label="Nombre para guardar este culto"><button class="button primary small" id="serviceSaveAs">Guardar como</button></div><p class="service-library-note" id="serviceLibraryStatus" role="status">Guarda tus órdenes de reunión para reutilizarlas.</p></section>
         <p class="service-help">Reúne cantos, lecturas y anuncios. Elegir un elemento lo prepara; pulsa <strong>Proyectar</strong> para enviarlo.</p>
         <div class="service-sources" aria-label="Buscar contenido para la lista"><button class="button secondary small" data-service-source="songs">Cantos</button><button class="button secondary small" data-service-source="bible">Biblia</button><button class="button secondary small" data-service-source="text">Anuncios</button></div>
         <div class="results-heading"><span>ELEMENTOS DEL CULTO</span><span id="serviceCount">0 / 100</span></div>
