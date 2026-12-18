@@ -44,15 +44,15 @@ function snapshotChapters(book,id){
       const numbers=item.verse_numbers;
       if(!Array.isArray(numbers)||!numbers.length||numbers.some((n,i)=>!Number.isInteger(n)||n<1||n>200||(i>0&&n!==numbers[i-1]+1)))throw new Error('El archivo contiene versículos con numeración no válida.');
       if(!Array.isArray(item.lines)||!item.lines.length||item.lines.some(line=>typeof line!=='string')||!item.lines.some(line=>line.trim()))throw new Error('Hay versículos vacíos o con un formato no válido. El archivo requiere revisión.');
-      const number=numbers[0],endVerse=numbers[numbers.length-1],text=item.lines.join('\\n');
+      const number=numbers[0],endVerse=numbers[numbers.length-1],text=item.lines.join('\n');
       // El origen puede repetir un mismo rango en varios bloques; se concatenan sin duplicar referencias.
       if(numbers.length>1&&number===expectedVerse){
         verses.push({text,endVerse});expectedVerse=endVerse+1;
       }else if(endVerse===expectedVerse-1&&number<expectedVerse){
         const previous=verses[verses.length-1];
         if(!previous)throw new Error('La numeración de los versículos no es consecutiva. No se renumerará el texto.');
-        if(typeof previous==='string')verses[verses.length-1]+='\\n'+text;
-        else previous.text+='\\n'+text;
+        if(typeof previous==='string')verses[verses.length-1]+='\n'+text;
+        else previous.text+='\n'+text;
       }else if(number===expectedVerse&&numbers.length===1){
         verses.push(text);expectedVerse++;
       }else throw new Error('La numeración de los versículos no es consecutiva. No se renumerará el texto.');
