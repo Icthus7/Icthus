@@ -10,6 +10,10 @@ Elegir un elemento solo prepara su vista previa. Su botón **Proyectar** lo env�
 
 La lista se guarda automáticamente en este navegador, funciona con el contenido descargado sin conexión y se incluye en la copia de datos. Los cantos completos siguen los cambios de tu biblioteca; si eliminas un canto, la lista conserva la copia que añadiste. Las copias antiguas que no incluyen lista del culto conservan la lista actual al restaurarlas.
 
+## Biblioteca de cultos guardados
+
+En **Culto** puedes crear una reunión nueva, guardar una lista con nombre, abrir una reunión anterior, duplicarla o eliminarla de la biblioteca. Al abrir un culto guardado, los cambios posteriores se actualizan automáticamente en ese registro. La biblioteca admite hasta 50 cultos y se incluye en las copias de datos.
+
 ## Modo claro y modo oscuro
 
 Pulsa el botón de sol o luna de la parte superior para cambiar la apariencia del panel. La preferencia se guarda en este navegador y se recupera al abrir la app, también sin conexión. En pantallas pequeñas el botón muestra solo el icono; su descripción sigue disponible para lectores de pantalla. El diseño de las diapositivas se controla por separado desde **Diseño de pantalla**.
