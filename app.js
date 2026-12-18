@@ -190,7 +190,7 @@ function searchBible(){
   if(reference){
     try{
       let rows=resolveReference(reference,state.bible);
-      if(reference.first!==null&&reference.last!==null)rows=rows.filter(r=>r.verse>=reference.first&&r.verse<=reference.last);
+      if(reference.first!==null&&reference.last!==null)rows=rows.filter(r=>(r.endVerse??r.verse)>=reference.first&&r.verse<=reference.last);
       renderVerseResults(rows,`${reference.book.name.toUpperCase()} · CAPÍTULO ${reference.chapter}`,`${rows.length} versículos`);
       chooseVerse(Math.max(0,rows.findIndex(row=>row.verse===reference.first)));scrollSelectedVerse();
       $('bookSelect').value=reference.book.id;updateChapters(reference.chapter);
