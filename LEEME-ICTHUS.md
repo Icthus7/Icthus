@@ -38,6 +38,10 @@ Elegir un elemento solo prepara su vista previa. Su botón **Proyectar** lo env�
 
 La lista se guarda automáticamente en este navegador, funciona con el contenido descargado sin conexión y se incluye en la copia de datos. Los cantos completos siguen los cambios de tu biblioteca; si eliminas un canto, la lista conserva la copia que añadiste. Las copias antiguas que no incluyen lista del culto conservan la lista actual al restaurarlas.
 
+## Biblioteca de cultos guardados
+
+En **Culto** puedes crear una reunión nueva y guardar cada orden con un nombre propio. Para recuperar una reunión, selecciónala en **Cultos guardados** y pulsa **Abrir**. También puedes duplicarla para preparar una variante o eliminarla de la biblioteca sin borrar la lista actual. La biblioteca admite hasta 50 reuniones. Al abrir un culto guardado, los cambios se actualizan automáticamente en ese registro. La biblioteca se incluye en las copias JSON de Icthus.
+
 ## Modo claro y modo oscuro
 
 En la parte superior, usa el botón de sol o luna para elegir la apariencia del panel. Icthus conserva esa elección en este navegador, también sin conexión. Puedes volver a cambiarla cuando quieras. El estilo de las diapositivas se sigue eligiendo en **Diseño de pantalla**.
