@@ -1,6 +1,6 @@
 # Icthus
 
-Aplicación para buscar y proyectar versículos, cantos y mensajes en la iglesia. Versión 0.7.
+Aplicación para buscar y proyectar versículos, cantos y mensajes en la iglesia. Versión 0.8.
 
 ## Lista del culto
 
