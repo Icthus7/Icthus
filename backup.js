@@ -45,7 +45,7 @@ export function parseDataBackup(value){
 }
 
 export function createDataBackup({songs=[],settings={},history=[],favorites=[],drafts=emptyDrafts(),serviceList=emptyServiceList(),serviceLibrary={schema:'icthus-service-library-v1',items:[],updatedAt:Date.now()}}={}){
-  return parseDataBackup({schema:'icthus-backup-v1',appVersion:'0.7.0',createdAt:new Date().toISOString(),data:{songs,settings,history,favorites,drafts,serviceList,serviceLibrary}});
+  return parseDataBackup({schema:'icthus-backup-v1',appVersion:'0.8.0',createdAt:new Date().toISOString(),data:{songs,settings,history,favorites,drafts,serviceList,serviceLibrary}});
 }
 
 export function restoreDataBackup(storage,value){
