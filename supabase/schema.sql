@@ -275,6 +275,33 @@ grant execute on function public.create_church(text) to authenticated;
 grant execute on function public.add_church_member(uuid, text, text) to authenticated;
 grant execute on function public.revoke_church_member(uuid, uuid) to authenticated;
 
+
+-- Los identificadores de iglesia y los datos de auditoría de creación no se pueden reasignar.
+create or replace function public.protect_shared_record_identity()
+returns trigger
+language plpgsql
+set search_path = public
+as $
+begin
+  if new.church_id <> old.church_id
+     or new.created_by <> old.created_by
+     or new.created_at <> old.created_at then
+    raise exception 'No se puede cambiar la iglesia ni el autor original del registro.';
+  end if;
+  return new;
+end;
+$;
+
+drop trigger if exists church_songs_identity_guard on public.church_songs;
+create trigger church_songs_identity_guard
+  before update on public.church_songs
+  for each row execute procedure public.protect_shared_record_identity();
+
+drop trigger if exists church_service_plans_identity_guard on public.church_service_plans;
+create trigger church_service_plans_identity_guard
+  before update on public.church_service_plans
+  for each row execute procedure public.protect_shared_record_identity();
+
 -- Activar RLS en todas las tablas expuestas.
 alter table public.profiles enable row level security;
 alter table public.churches enable row level security;
@@ -367,5 +394,14 @@ create policy "settings update admins" on public.church_settings
 for update to authenticated
 using (public.has_church_role(church_id, array['admin']))
 with check (public.has_church_role(church_id, array['admin']));
+
+
+-- Permisos SQL para las operaciones que las políticas RLS restringen por iglesia y rol.
+grant select, update on public.profiles to authenticated;
+grant select, update on public.churches to authenticated;
+grant select on public.church_memberships to authenticated;
+grant select, insert, update, delete on public.church_songs to authenticated;
+grant select, insert, update, delete on public.church_service_plans to authenticated;
+grant select, update on public.church_settings to authenticated;
 
 commit;
