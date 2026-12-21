@@ -281,7 +281,7 @@ create or replace function public.protect_shared_record_identity()
 returns trigger
 language plpgsql
 set search_path = public
-as $
+as $$
 begin
   if new.church_id <> old.church_id
      or new.created_by <> old.created_by
