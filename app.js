@@ -228,7 +228,7 @@ function renderSongParts(){
     const slides=songSlides(song);
     $('songPartSteps').innerHTML=songSteps(song).map(part=>{
       const pages=slides.filter(slide=>slide.songStep===part.step).length;
-      return `<article class="song-step-card" data-song-step-card="${part.step}"><button type="button" class="song-part-pick" data-song-step="${part.step}" data-part-action="preview" aria-label="Preparar ${escape(part.label)}, paso ${part.step+1}" aria-pressed="false"><span class="song-step-heading"><span class="song-step-number">${part.step+1}</span><strong>${escape(part.label)}</strong>${pages>1?`<span class="song-step-pages">${pages} pantallas</span>`:''}</span><span class="song-step-text">${escape(part.text)}</span></button><div class="song-step-footer"><span class="song-step-status" data-part-status></span><button type="button" class="song-part-project" data-song-step="${part.step}" data-part-action="project" aria-label="Proyectar ${escape(part.label)}, paso ${part.step+1}">${icon('play')}Proyectar</button></div></article>`;
+      return `<article class="song-step-card" data-song-step-card="${part.step}"><button type="button" class="song-part-pick" data-song-step="${part.step}" data-part-action="project" aria-label="Seleccionar y proyectar ${escape(part.label)}, paso ${part.step+1}" aria-pressed="false"><span class="song-step-heading"><span class="song-step-number">${part.step+1}</span><strong>${escape(part.label)}</strong>${pages>1?`<span class="song-step-pages">${pages} pantallas</span>`:''}<span class="song-step-play" aria-hidden="true">${icon('play')}</span></span><span class="song-step-text">${escape(part.text)}</span><span class="song-step-status" data-part-status></span></button></article>`;
     }).join('');songPartsKey=key;
   }
   const preview=state.preview.origin?.kind==='song'&&state.preview.origin.songId===song.id?state.preview.slides[state.preview.index]:null;
@@ -244,7 +244,7 @@ function chooseSongStep(song,step=0,send=false){
   state.selectedSong=song.id;if(state.tab!=='songs')selectTab('songs');setPreview(slides,index,{kind:'song',songId:song.id});renderSongs();if(send)project();
 }
 function chooseSong(song){chooseSongStep(song);}
-$('songPartSteps').addEventListener('click',event=>{const button=event.target.closest('[data-song-step]'),song=state.songs.find(item=>item.id===state.selectedSong);if(button&&song)chooseSongStep(song,Number(button.dataset.songStep),button.dataset.partAction==='project');});
+$('songPartSteps').addEventListener('click',event=>{const button=event.target.closest('[data-song-step]'),song=state.songs.find(item=>item.id===state.selectedSong);if(button&&song)chooseSongStep(song,Number(button.dataset.songStep),true);});
 $('editSelectedSong').addEventListener('click',()=>{const song=state.songs.find(item=>item.id===state.selectedSong);if(song)openSongEditor(song);});
 function persistSongs(songs){
   if(songs.length>500)throw new Error('Puedes guardar hasta 500 cantos.');
