@@ -163,9 +163,9 @@ begin
   end if;
   insert into public.icthus_sync_changes(church_id,entity,entity_id,operation,revision,changed_by)
   values (church,entity_name,row_id,op,rev,(select auth.uid()));
-  return coalesce(new,old);
+  return null; -- AFTER triggers ignore the returned row.
 end;
-$$;
+$;
 
 drop trigger if exists icthus_song_change on public.icthus_songs;
 create trigger icthus_song_change after insert or update or delete on public.icthus_songs
