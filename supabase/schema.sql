@@ -290,7 +290,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 
 drop trigger if exists church_songs_identity_guard on public.church_songs;
 create trigger church_songs_identity_guard
