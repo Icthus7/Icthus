@@ -96,17 +96,19 @@
         <div id="songPartSteps" class="song-part-steps" aria-label="Secuencia del canto"></div>
       </section>
       <section class="service-live-bar" id="serviceLiveBar" aria-label="Controles de la lista en proyección" hidden><div><span class="eyebrow">SIGUIENDO LA LISTA DEL CULTO</span><p id="serviceLiveTitle"></p><small>Las flechas recorren las pantallas y después pasan al siguiente elemento.</small></div><div class="service-live-actions"><button class="button secondary small" id="servicePreviousItem">Elemento anterior</button><button class="button secondary small" id="serviceNextItem">Elemento siguiente</button></div></section>
+      <div class="stage-comparison" aria-label="Vista previa y proyección simultáneas">
       <section class="preview-section" aria-label="Vista previa del contenido seleccionado">
         <div class="section-heading"><h3>Vista previa <span>Solo tú puedes verla</span></h3><span class="selection-label" id="selectionLabel">Cargando…</span></div>
         <div id="previewStage" class="slide-stage preview-stage" data-theme="indigo"><div class="stage-placeholder"><svg><use href="./icons.svg#book"/></svg><p>Selecciona un versículo para comenzar</p></div></div>
         <div class="preview-toolbar"><div class="slide-pagination"><button class="icon-button" id="previewPrev" aria-label="Diapositiva anterior en vista previa" disabled><svg><use href="./icons.svg#chevron-left"/></svg></button><span id="previewPosition">0 / 0</span><button class="icon-button" id="previewNext" aria-label="Siguiente diapositiva en vista previa" disabled><svg><use href="./icons.svg#chevron-right"/></svg></button></div><div class="preview-actions"><button class="button secondary add-to-service" id="addToService" aria-label="Añadir contenido a la lista del culto" title="Añadir a la lista del culto" disabled><svg><use href="./icons.svg#list-plus"/></svg><span>Añadir a lista</span></button><button class="button favorite-button" id="toggleFavorite" aria-label="Guardar en favoritos" aria-pressed="false" disabled><svg><use href="./icons.svg#star"/></svg><span>Guardar</span></button><button class="button primary project-button" id="projectSlide" disabled><svg><use href="./icons.svg#play"/></svg>Proyectar <kbd>Enter</kbd></button></div></div>
       </section>
-      <div class="lower-grid">
-        <section class="live-section" aria-label="Contenido enviado a proyección">
+      <section class="live-section" aria-label="Contenido enviado a proyección">
           <div class="section-heading"><h3><i class="live-dot" id="liveDot"></i>En proyección</h3><span class="muted" id="liveCaption">Sin contenido</span></div>
           <div id="liveStage" class="slide-stage live-stage" data-theme="indigo"><div class="stage-placeholder small-placeholder"><svg><use href="./icons.svg#monitor"/></svg><p>La pantalla está en espera</p></div></div>
           <div class="live-toolbar"><button class="icon-button" id="livePrev" aria-label="Diapositiva anterior en proyección" disabled><svg><use href="./icons.svg#chevron-left"/></svg></button><span id="livePosition">Sin contenido</span><button class="icon-button" id="liveNext" aria-label="Siguiente diapositiva en proyección" disabled><svg><use href="./icons.svg#chevron-right"/></svg></button></div>
         </section>
+      </div>
+      <div class="lower-grid">
         <section class="display-settings" aria-label="Diseño y controles de la pantalla">
           <div class="section-heading"><h3>Diseño de pantalla</h3></div>
           <div class="design-tabs" id="designTabs" role="tablist" aria-label="Ajustes de diseño"><button id="backgroundTab" role="tab" data-design-tab="background" aria-selected="true" aria-controls="designBackground">Fondos</button><button id="textStyleTab" role="tab" data-design-tab="text" aria-selected="false" aria-controls="designText" tabindex="-1">Texto</button><button id="transitionTab" role="tab" data-design-tab="transition" aria-selected="false" aria-controls="designTransition" tabindex="-1">Transición</button></div>
