@@ -36,3 +36,9 @@
 /* Instalación y copias */
 .rail-footer{display:grid;gap:9px}.app-tools-modal{width:min(690px,calc(100vw - 32px))}.app-tools-content{padding:0 28px 8px}.app-tools-content h3{font-size:1.05rem;margin:24px 0 12px}.app-tools-content h3:first-child{margin-top:0}.app-tools-content p{font-size:.9375rem;line-height:1.7;color:#b9b5ca;margin:12px 0 18px}.app-tools-content .button{font-size:.875rem}.app-tools-content input[type=file]{font-size:.875rem;width:100%;margin-bottom:8px}.app-tools-content input::file-selector-button{border:1px solid #514463;background:#30283f;color:#eee7fa;padding:9px 12px;border-radius:6px;margin-right:12px;cursor:pointer}.app-tools-content .install-hint,.app-tools-content .backup-summary{padding:12px 15px;background:#8c6afa12;border:1px solid #8c6afa44;border-radius:8px;color:#d1c1f2}.app-tools-content .form-error{color:#e0a28f}.app-tools-content .draft-status{color:#9abaaa}
 @media(max-width:740px){.rail-footer{display:flex;gap:3px;margin-left:7px}.rail-footer .rail-button{min-width:34px;width:34px;padding:7px}.rail-footer .rail-button span{display:none}.app-tools-content{padding:0 20px 8px}.app-tools-content .button{white-space:normal;text-align:left}}
+
+/* Identidad Ichthys */
+.brand-mark{background:linear-gradient(135deg,#0789E8,#08234B);border:1px solid #0789e855;box-shadow:0 3px 18px #0789e822}
+.brand strong{letter-spacing:.015em;font-size:1rem}
+.icthus-brand small{font-size:.58rem;letter-spacing:.105em;color:#9db9d8}
+:root[data-color-mode="light"] .icthus-brand small{color:#526b89}
