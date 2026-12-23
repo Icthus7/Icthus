@@ -1,3 +1,4 @@
+import {setupAccount} from './auth.js';
 import {BOOKS,normalize,parseReference,resolveReference,buildSearchIndex,searchVerses,verseSlides,textSlides,songSlides,validateSongs,safeProjection} from './core.js';
 import {SONG_PART_TYPES,MAX_SONG_PARTS,MAX_SONG_STEPS,parseSongLyrics,normalizeSong,songSteps,songPartLabels,validateSongParts,validateSongOrder} from './songs.js';
 import {renderSlide,fitSlide} from './renderer.js';
@@ -387,6 +388,7 @@ async function setupOffline(){
 }
 function showOfflineReady(){$('offlineStatus').classList.add('ready');$('offlineStatus').innerHTML=icon('check')+'Lista sin conexión';$('appOfflineInfo').textContent='Lista sin conexión. Puedes buscar y proyectar el contenido guardado en este navegador.';}
 setupOffline();
+setupAccount();
 
 // Historial y favoritos: recuperar contenido nunca lo envía a la salida.
 function entryFor(slide,origin,index=0){
